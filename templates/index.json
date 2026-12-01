@@ -964,19 +964,6 @@
     "recommended_collection_KRNgie": {
       "type": "recommended-collection",
       "blocks": {
-        "featured_collection_MtkGHm": {
-          "type": "featured_collection",
-          "settings": {
-            "title": "",
-            "collection_list": [
-              "anti-ageing-series",
-              "barrier-series",
-              "blemish-acne-series",
-              "glow-series",
-              "sunscreen"
-            ]
-          }
-        },
         "subheading_paUKVG": {
           "type": "subheading",
           "settings": {
@@ -995,7 +982,7 @@
         "description_p4aPGB": {
           "type": "description",
           "settings": {
-            "description": "My top concern is [collection]",
+            "description": "I have [title] and my top concern is [title]",
             "description_size": "22",
             "spacing_bottom": 40
           }
@@ -1010,14 +997,33 @@
             "second_button_type": "link",
             "spacing_bottom": 0
           }
+        },
+        "featured_collection_VwHc8a": {
+          "type": "featured_collection",
+          "settings": {
+            "title": "Dry Skin",
+            "collection_list": [
+              "blemish-acne-series"
+            ]
+          }
+        },
+        "featured_collection_DF6gbK": {
+          "type": "featured_collection",
+          "settings": {
+            "title": "Large Pores",
+            "collection_list": [
+              "blemish-acne-series"
+            ]
+          }
         }
       },
       "block_order": [
-        "featured_collection_MtkGHm",
         "subheading_paUKVG",
         "heading_dW4HXK",
         "description_p4aPGB",
-        "button_46pjh7"
+        "button_46pjh7",
+        "featured_collection_VwHc8a",
+        "featured_collection_DF6gbK"
       ],
       "name": "t:sections.recommended_collection.name",
       "settings": {
