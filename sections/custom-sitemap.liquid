@@ -1,0 +1,1043 @@
+
+{% liquid
+  assign sid = section.id
+%}
+
+<section
+  id="sitemap-{{ sid }}"
+  class="custom-sitemap"
+  data-sitemap-section
+  data-animation="{{ section.settings.enable_animation }}"
+>
+  <div class="sitemap-container">
+
+    {% if section.settings.eyebrow != blank
+      or section.settings.heading != blank
+      or section.settings.description != blank
+    %}
+      <div class="sitemap-header">
+
+        {% if section.settings.eyebrow != blank %}
+          <div
+            class="sitemap-eyebrow sitemap-reveal"
+            style="--reveal-index: 0;"
+          >
+            {{ section.settings.eyebrow | escape }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h1
+            class="sitemap-heading sitemap-reveal"
+            style="--reveal-index: 1;"
+          >
+            {{ section.settings.heading | escape }}
+          </h1>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div
+            class="sitemap-description sitemap-reveal"
+            style="--reveal-index: 2;"
+          >
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+    <div class="sitemap-grid">
+
+      {% for block in section.blocks %}
+        <div
+          class="sitemap-column"
+          {{ block.shopify_attributes }}
+        >
+
+          {% if section.settings.show_numbers %}
+            <span
+              class="sitemap-number sitemap-reveal"
+              style="--reveal-index: 0;"
+            >
+              {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} /
+            </span>
+          {% endif %}
+
+          {% assign menu = block.settings.menu %}
+          {% assign title = block.settings.title
+            | default: menu.title
+          %}
+
+          {% if title != blank %}
+            <h2
+              id="sitemap-title-{{ block.id }}"
+              class="sitemap-column-title sitemap-reveal"
+              style="--reveal-index: 1;"
+            >
+              {{ title | escape }}
+            </h2>
+          {% endif %}
+
+          {% if menu != blank %}
+            <nav
+              {% if title != blank %}
+                aria-labelledby="sitemap-title-{{ block.id }}"
+              {% else %}
+                aria-label="Sitemap navigation"
+              {% endif %}
+            >
+              <ul class="sitemap-links" role="list">
+
+                {% for link in menu.links %}
+                  <li
+                    class="sitemap-link-item sitemap-reveal"
+                    style="--reveal-index: {{ forloop.index | plus: 1 }};"
+                  >
+                    <a
+                      href="{{ link.url }}"
+                      class="sitemap-link"
+                      {% if link.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      <span>{{ link.title | escape }}</span>
+
+                      {% if section.settings.show_arrow %}
+                        <svg
+                          class="sitemap-arrow"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M5 12H19M12 5L19 12L12 19"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      {% endif %}
+                    </a>
+
+                    {% if block.settings.show_submenus
+                      and link.links != blank
+                    %}
+                      <ul class="sitemap-sublinks" role="list">
+                        {% for childlink in link.links %}
+                          <li>
+                            <a href="{{ childlink.url }}">
+                              {{ childlink.title | escape }}
+                            </a>
+
+                            {% if childlink.links != blank %}
+                              <ul class="sitemap-sublinks" role="list">
+                                {% for grandchildlink in childlink.links %}
+                                  <li>
+                                    <a href="{{ grandchildlink.url }}">
+                                      {{ grandchildlink.title | escape }}
+                                    </a>
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            {% endif %}
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+
+                  </li>
+                {% endfor %}
+
+              </ul>
+            </nav>
+
+          {% elsif request.design_mode %}
+            <p class="sitemap-placeholder">
+              Select a navigation menu in this block's settings.
+            </p>
+          {% endif %}
+
+        </div>
+      {% endfor %}
+
+    </div>
+
+    {% if section.settings.bottom_text != blank %}
+      <div class="sitemap-bottom sitemap-reveal">
+        {{ section.settings.bottom_text | escape }}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% style %}
+
+  #sitemap-{{ sid }} {
+    --sitemap-background: {{ section.settings.background_color }};
+    --sitemap-heading-color: {{ section.settings.heading_color }};
+    --sitemap-text-color: {{ section.settings.text_color }};
+    --sitemap-hover-color: {{ section.settings.hover_color }};
+    --sitemap-border-color: {{ section.settings.border_color }};
+    --sitemap-duration: {{ section.settings.animation_duration }}ms;
+    --sitemap-delay: {{ section.settings.animation_delay }}ms;
+    --sitemap-distance: {{ section.settings.animation_distance }}px;
+
+    background: var(--sitemap-background);
+    color: var(--sitemap-text-color);
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    width: 100%;
+  }
+
+  #sitemap-{{ sid }} *,
+  #sitemap-{{ sid }} *::before,
+  #sitemap-{{ sid }} *::after {
+    box-sizing: border-box;
+  }
+
+  #sitemap-{{ sid }} .sitemap-container {
+    max-width: {{ section.settings.container_width }}px;
+    padding-inline: {{ section.settings.horizontal_padding }}px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  #sitemap-{{ sid }} .sitemap-header {
+    text-align: {{ section.settings.heading_alignment }};
+    padding-bottom: 40px;
+    margin-bottom: 45px;
+    {% if section.settings.show_dividers %}
+      border-bottom: 1px solid var(--sitemap-border-color);
+    {% endif %}
+  }
+
+  #sitemap-{{ sid }} .sitemap-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+
+  #sitemap-{{ sid }} .sitemap-heading {
+    color: var(--sitemap-heading-color);
+    font-size: {{ section.settings.heading_size }}px;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    margin: 0 0 18px;
+    font-weight: {{ section.settings.heading_weight }};
+  }
+
+  #sitemap-{{ sid }} .sitemap-description {
+    font-size: {{ section.settings.description_size }}px;
+    line-height: 1.6;
+  }
+
+  #sitemap-{{ sid }} .sitemap-description p {
+    margin: 0;
+  }
+
+  #sitemap-{{ sid }} .sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      {{ section.settings.desktop_columns }},
+      minmax(0, 1fr)
+    );
+    column-gap: {{ section.settings.column_gap }}px;
+    row-gap: {{ section.settings.row_gap }}px;
+  }
+
+  #sitemap-{{ sid }} .sitemap-column {
+    min-width: 0;
+  }
+
+  #sitemap-{{ sid }} .sitemap-number {
+    display: block;
+    font-size: 12px;
+    opacity: 0.65;
+    margin-bottom: 15px;
+    letter-spacing: 0.08em;
+  }
+
+  #sitemap-{{ sid }} .sitemap-column-title {
+    color: var(--sitemap-heading-color);
+    font-size: {{ section.settings.category_size }}px;
+    line-height: 1.3;
+    font-weight: 600;
+    margin: 0 0 24px;
+    overflow-wrap: anywhere;
+  }
+
+  #sitemap-{{ sid }} .sitemap-links,
+  #sitemap-{{ sid }} .sitemap-sublinks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  #sitemap-{{ sid }} .sitemap-link-item {
+    margin-bottom: {{ section.settings.link_spacing }}px;
+  }
+
+  #sitemap-{{ sid }} .sitemap-link {
+    color: var(--sitemap-text-color);
+    font-size: {{ section.settings.link_size }}px;
+    line-height: 1.5;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    transition: color 0.3s ease;
+  }
+
+  #sitemap-{{ sid }} .sitemap-link span {
+    position: relative;
+    overflow-wrap: anywhere;
+  }
+
+  #sitemap-{{ sid }} .sitemap-link span::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s ease;
+  }
+
+  #sitemap-{{ sid }} .sitemap-link:hover,
+  #sitemap-{{ sid }} .sitemap-link:focus-visible {
+    color: var(--sitemap-hover-color);
+  }
+
+  #sitemap-{{ sid }} .sitemap-link:hover span::after,
+  #sitemap-{{ sid }} .sitemap-link:focus-visible span::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  #sitemap-{{ sid }} .sitemap-arrow {
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  #sitemap-{{ sid }} .sitemap-link:hover .sitemap-arrow,
+  #sitemap-{{ sid }} .sitemap-link:focus-visible .sitemap-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  #sitemap-{{ sid }} .sitemap-sublinks {
+    padding-left: 14px;
+    margin-top: 12px;
+    border-left: 1px solid var(--sitemap-border-color);
+  }
+
+  #sitemap-{{ sid }} .sitemap-sublinks li {
+    margin-bottom: 10px;
+  }
+
+  #sitemap-{{ sid }} .sitemap-sublinks a {
+    font-size: 0.9em;
+    color: var(--sitemap-text-color);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  #sitemap-{{ sid }} .sitemap-sublinks a:hover {
+    color: var(--sitemap-hover-color);
+    text-decoration: underline;
+  }
+
+  #sitemap-{{ sid }} .sitemap-bottom {
+    margin-top: 45px;
+    padding-top: 22px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    {% if section.settings.show_dividers %}
+      border-top: 1px solid var(--sitemap-border-color);
+    {% endif %}
+  }
+
+  #sitemap-{{ sid }} .sitemap-placeholder {
+    font-size: 13px;
+    opacity: 0.65;
+  }
+
+  /* Scroll reveal animation */
+
+  #sitemap-{{ sid }}.sitemap-animation-ready .sitemap-reveal {
+    opacity: 0;
+    transform: translate3d(0, var(--sitemap-distance), 0);
+    transition:
+      opacity var(--sitemap-duration) ease,
+      transform var(--sitemap-duration) cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(
+      min(var(--reveal-index, 0), 8) * var(--sitemap-delay)
+    );
+  }
+
+  #sitemap-{{ sid }}.sitemap-animation-ready .sitemap-reveal.is-visible,
+  #sitemap-{{ sid }}.sitemap-animation-ready .sitemap-reveal:focus-within {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  #sitemap-{{ sid }}.sitemap-animation-ready .sitemap-number.is-visible {
+    opacity: 0.65;
+  }
+
+  /* Tablet */
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    #sitemap-{{ sid }} .sitemap-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Mobile */
+
+  @media screen and (max-width: 749px) {
+
+    #sitemap-{{ sid }} {
+      padding-top: {{ section.settings.mobile_padding_top }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-container {
+      padding-inline: {{ section.settings.mobile_horizontal_padding }}px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-heading {
+      font-size: {{ section.settings.mobile_heading_size }}px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-description {
+      font-size: {{ section.settings.mobile_description_size }}px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-column-title {
+      font-size: {{ section.settings.mobile_category_size }}px;
+      margin-bottom: 18px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-link {
+      font-size: {{ section.settings.mobile_link_size }}px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-grid {
+      grid-template-columns: repeat(
+        {{ section.settings.mobile_columns }},
+        minmax(0, 1fr)
+      );
+      gap: {{ section.settings.mobile_gap }}px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-header {
+      padding-bottom: 25px;
+      margin-bottom: 30px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-bottom {
+      margin-top: 30px;
+    }
+
+    #sitemap-{{ sid }} .sitemap-arrow {
+      display: none;
+    }
+  }
+
+  /* Accessibility */
+
+  @media (prefers-reduced-motion: reduce) {
+    #sitemap-{{ sid }}.sitemap-animation-ready .sitemap-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    #sitemap-{{ sid }} .sitemap-arrow,
+    #sitemap-{{ sid }} .sitemap-link span::after {
+      transition: none;
+    }
+  }
+
+{% endstyle %}
+
+<script>
+  (() => {
+    const namespace = '__customSitemapReveal';
+
+    if (!window[namespace]) {
+      const observers = new Map();
+
+      function init(section) {
+        if (!section || observers.has(section)) return;
+
+        const animationEnabled =
+          section.dataset.animation === 'true';
+
+        const reducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        if (
+          !animationEnabled ||
+          reducedMotion ||
+          !('IntersectionObserver' in window) ||
+          (window.Shopify && Shopify.designMode)
+        ) {
+          return;
+        }
+
+        const elements = section.querySelectorAll(
+          '.sitemap-reveal'
+        );
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+
+              entry.target.classList.add('is-visible');
+
+              // Animate each element only once.
+              observer.unobserve(entry.target);
+            });
+          },
+          {
+            threshold: 0.08,
+            rootMargin: '0px 0px -20px 0px'
+          }
+        );
+
+        section.classList.add('sitemap-animation-ready');
+
+        elements.forEach((element) => {
+          observer.observe(element);
+        });
+
+        observers.set(section, observer);
+      }
+
+      function destroy(section) {
+        const observer = observers.get(section);
+
+        if (observer) {
+          observer.disconnect();
+          observers.delete(section);
+        }
+
+        section.classList.remove(
+          'sitemap-animation-ready'
+        );
+
+        section.querySelectorAll('.sitemap-reveal')
+          .forEach((element) => {
+            element.classList.remove('is-visible');
+          });
+      }
+
+      document.addEventListener(
+        'shopify:section:load',
+        (event) => {
+          event.target.querySelectorAll(
+            '[data-sitemap-section]'
+          ).forEach(init);
+        }
+      );
+
+      document.addEventListener(
+        'shopify:section:unload',
+        (event) => {
+          event.target.querySelectorAll(
+            '[data-sitemap-section]'
+          ).forEach(destroy);
+        }
+      );
+
+      window[namespace] = { init, destroy };
+    }
+
+    window[namespace].init(
+      document.getElementById('sitemap-{{ sid }}')
+    );
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Animated sitemap",
+  "tag": "section",
+  "class": "section-animated-sitemap",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Explore our website"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sitemap"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Everything you need, all in one place.</p>"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text",
+      "label": "Bottom text",
+      "default": "Website directory"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_numbers",
+      "label": "Show category numbers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrow",
+      "label": "Show arrow on link hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dividers",
+      "label": "Show divider lines",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Desktop layout"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Container width",
+      "min": 800,
+      "max": 2000,
+      "step": 20,
+      "unit": "px",
+      "default": 1440
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Columns per row",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "row_gap",
+      "label": "Row gap",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "horizontal_padding",
+      "label": "Horizontal padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Desktop typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Regular"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semibold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 12,
+      "max": 26,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "category_size",
+      "label": "Category heading size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "link_size",
+      "label": "Link font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "link_spacing",
+      "label": "Space between links",
+      "min": 5,
+      "max": 35,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout and typography"
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "One column"
+        },
+        {
+          "value": "2",
+          "label": "Two columns"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 20,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "mobile_description_size",
+      "label": "Mobile description size",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_category_size",
+      "label": "Mobile category heading",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_link_size",
+      "label": "Mobile link font size",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile grid gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_horizontal_padding",
+      "label": "Mobile horizontal padding",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#161616"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text and links",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "hover_color",
+      "label": "Link hover color",
+      "default": "#161616"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Divider color",
+      "default": "#DDDDDD"
+    },
+    {
+      "type": "header",
+      "content": "Scroll animation"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Enable scroll animation",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "Animation duration",
+      "min": 200,
+      "max": 2000,
+      "step": 100,
+      "unit": "ms",
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "Stagger delay",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "ms",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "animation_distance",
+      "label": "Vertical animation distance",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 35
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_column",
+      "name": "Sitemap category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category title",
+          "info": "Leave blank to use the selected menu name."
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Navigation menu"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_submenus",
+          "label": "Show nested menu links",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Animated sitemap",
+      "blocks": [
+        {
+          "type": "menu_column",
+          "settings": {
+            "title": "Shop"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "title": "Company"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "title": "Customer Support"
+          }
+        },
+        {
+          "type": "menu_column",
+          "settings": {
+            "title": "Legal"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
