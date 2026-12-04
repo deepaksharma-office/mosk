@@ -1057,8 +1057,8 @@ motion-effect > picture :is(img, svg, picture) {
   font-size: var(--btn-font-size);
   font-weight: var(--btn-weight);
   font-family: var(--btn-font);
-  color: var(--btn-color);
-  background-color: var(--btn-bg);
+  color: var(--btn-color)!important;
+  background-color: var(--btn-bg)!important;
   transition: var(--transition);
   border-radius: var(--btn-radius);
   line-height: normal;
