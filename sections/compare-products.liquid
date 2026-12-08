@@ -654,6 +654,7 @@
                   <span>-</span>
                 {% endif %}
               </div>
+              {{ product.metafields.custom.ingredient_highlights }}
               {%- for items in compare_items_metafield.value -%}
                 {%- liquid
                   if items.id == product.id
@@ -728,7 +729,7 @@
 {%- elsif request.design_mode -%}
   {%- render 'editor-metafield-hint', id: 'compare_products', source: metafield_path, section_frame: true -%}
 {%- endif -%}
-{{ product.metafields.custom.ingredient_highlights }}
+
 {% schema %}
 {
   "name": "t:sections.compare-products.name",
