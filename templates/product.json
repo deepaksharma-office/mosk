@@ -854,7 +854,7 @@
       "name": "t:sections.compare-products.name",
       "settings": {
         "metafield": "",
-        "ingredient_highlights_metafield": "",
+        "ingredient_highlights_metafield": "{{ product.metafields.custom.ingredient_highlights.value }}",
         "section_width": "fix_width",
         "color_scheme": "",
         "subheading": "Product Comparison",
