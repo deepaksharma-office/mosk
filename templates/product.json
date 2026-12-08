@@ -526,7 +526,7 @@
           "repeater": "{{ product.metafields.custom.why_you_ll_love_it.value }}",
           "settings": {
             "heading": "{{ block.repeater.title.value }}",
-            "description": "{{ block.repeater.description | metafield_tag }}"
+            "description": "<p>{{ block.repeater.description | metafield_tag }}</p>"
           }
         }
       },
@@ -558,41 +558,19 @@
     "expandable_card_B8nzxr": {
       "type": "expandable-card",
       "blocks": {
-        "layered_card_PKzUNT": {
+        "layered_card_YmcXer": {
           "type": "layered_card",
+          "repeater": "{{ product.metafields.custom.botanical_ingredients.value }}",
           "settings": {
-            "image": "shopify://shop_images/botanical_antioxidants.png",
-            "subheading": "Daily Hydration",
-            "heading": "Retinol + Retinyl Palmitate",
-            "description": "<p>A dual retinol system that helps support collagen and smooth the look of fine lines and dryness</p>",
-            "page": ""
-          }
-        },
-        "layered_card_ya6YUw": {
-          "type": "layered_card",
-          "settings": {
-            "image": "shopify://shop_images/green_tea_extract.png",
-            "subheading": "Barrier Support",
-            "heading": "Camellia Seed Oil + Jojoba Seed Oil",
-            "description": "<p>Luxury botanical oils that nourish deeply and help repair the skin barrier</p>",
-            "page": ""
-          }
-        },
-        "layered_card_M89xt6": {
-          "type": "layered_card",
-          "settings": {
-            "image": "shopify://shop_images/cica_centella.png",
-            "subheading": "Brightening Boost",
-            "heading": "Ectoin + Ascorbic Acid Polypeptide",
-            "description": "<p>Helps brighten the complexion and defend against free radicals, delaying visible signs of aging</p>",
-            "page": ""
+            "image": "{{ block.repeater.image.value }}",
+            "subheading": "{{ block.repeater.subtitle.value }}",
+            "heading": "{{ block.repeater.title.value }}",
+            "description": "<p>{{ block.repeater.description | metafield_tag }}</p>"
           }
         }
       },
       "block_order": [
-        "layered_card_PKzUNT",
-        "layered_card_ya6YUw",
-        "layered_card_M89xt6"
+        "layered_card_YmcXer"
       ],
       "name": "t:sections.expandable_card.name",
       "settings": {
