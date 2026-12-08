@@ -652,7 +652,6 @@
                   {{ product.metafields[ingredient_namespace][ingredient_key] }}
                 {%- else -%}
                   <span>-</span>
-                  <div>hello {{ product.metafields[ingredient_namespace][ingredient_key] }} {{ product.metafields.custom.ingredient_highlights }}</div>
                 {% endif %}
               </div>
               {%- for items in compare_items_metafield.value -%}
