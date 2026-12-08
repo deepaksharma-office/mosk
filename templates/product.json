@@ -521,56 +521,17 @@
     "product_benefits_DjaerX": {
       "type": "product-benefits",
       "blocks": {
-        "benefit_WGpxAL": {
+        "benefit_MTcEGg": {
           "type": "benefit",
+          "source": "{{ product.metafields.custom.why_you_ll_love_it.value }}",
           "settings": {
-            "heading": "Dual Retinol Complex",
-            "description": "<p>Retinol and Retinyl Palmitate work together to help smooth fine lines and refine skin texture. This gentle approach supports visible line care at the source and helps dryness lines look reduced with regular use.</p>"
-          }
-        },
-        "benefit_MKjT4r": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Hydration That Lasts",
-            "description": "<p>Honey Extract, Aloe Vera and Ectoin replenish hydration, helping skin feel comfortable and soft.</p>"
-          }
-        },
-        "benefit_y9Bxjr": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Botanical Lipids",
-            "description": "<p>A multi-botanical oil blend, including Camellia Seed Oil, White Camellia Seed Oil, Jojoba Seed Oil, Meadowfoam and Squalane, nourishes the skin's underlying layers and helps lock in deep moisture and support the skin barrier.</p>"
-          }
-        },
-        "benefit_yeCzGK": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Texture",
-            "description": "<p>A dual-phase oil-and-honey texture: a clear layer of botanical oils, rich honey-like essence mix. Lightweight on skin, with no greasy after-feel.</p>"
-          }
-        },
-        "benefit_PyqyjB": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Microbiome & Barrier Defense",
-            "description": "<p>Ectoin and Saccharomyces Ferment Filtrate help soothe and fortify the skin barrier, while Chlorella Extract supports skin renewal and offers antioxidant care.</p>"
-          }
-        },
-        "benefit_EaYPxz": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Emulsion System",
-            "description": "<p>On contact with skin, body heat rapidly transforms the emulsion from oil phase to water phase, so you get the moisture-retaining benefits of oils and the high penetrability of water.</p>"
+            "heading": "{{ product.metafields.custom.why_you_ll_love_it.value.title.value }}",
+            "description": "<p>{{ product.metafields.custom.why_you_ll_love_it.value.description | metafield_tag }}</p>"
           }
         }
       },
       "block_order": [
-        "benefit_WGpxAL",
-        "benefit_MKjT4r",
-        "benefit_y9Bxjr",
-        "benefit_yeCzGK",
-        "benefit_PyqyjB",
-        "benefit_EaYPxz"
+        "benefit_MTcEGg"
       ],
       "name": "t:sections.product-benefits.name",
       "settings": {
