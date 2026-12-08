@@ -728,6 +728,7 @@
 {%- elsif request.design_mode -%}
   {%- render 'editor-metafield-hint', id: 'compare_products', source: metafield_path, section_frame: true -%}
 {%- endif -%}
+{{ product.metafields.custom.ingredient_highlights }}
 {% schema %}
 {
   "name": "t:sections.compare-products.name",
