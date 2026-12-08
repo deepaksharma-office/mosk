@@ -565,7 +565,8 @@
             "image": "{{ block.repeater.image.value }}",
             "subheading": "{{ block.repeater.subtitle.value }}",
             "heading": "{{ block.repeater.title.value }}",
-            "description": "<p>{{ block.repeater.description | metafield_tag }}</p>"
+            "description": "<p>{{ block.repeater.description | metafield_tag }}</p>",
+            "page": ""
           }
         }
       },
@@ -854,7 +855,7 @@
       "name": "t:sections.compare-products.name",
       "settings": {
         "metafield": "",
-        "ingredient_highlights_metafield": "{{ product.metafields.custom.ingredient_highlights.value }}",
+        "ingredient_highlights_metafield": "ingredient_highlights",
         "section_width": "fix_width",
         "color_scheme": "",
         "subheading": "Product Comparison",
