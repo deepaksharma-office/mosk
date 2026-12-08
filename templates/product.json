@@ -523,10 +523,10 @@
       "blocks": {
         "benefit_MTcEGg": {
           "type": "benefit",
-          "source": "{{ product.metafields.custom.why_you_ll_love_it.value }}",
+          "repeater": "{{ product.metafields.custom.why_you_ll_love_it.value }}",
           "settings": {
-            "heading": "{{ product.metafields.custom.why_you_ll_love_it.value.title.value }}",
-            "description": "<p>{{ product.metafields.custom.why_you_ll_love_it.value.description | metafield_tag }}</p>"
+            "heading": "{{ block.repeater.title.value }}",
+            "description": "{{ block.repeater.description | metafield_tag }}"
           }
         }
       },
