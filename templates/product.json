@@ -426,7 +426,7 @@
           "name": "t:sections.all.content_setting.heading.label",
           "settings": {
             "use_richtext": false,
-            "heading": "97%",
+            "heading": "{{ closest.product.metafields.custom.before_after_1st_title.value }}",
             "heading_richtext": "Talk about your brand",
             "drawn_underline": false,
             "drawn_underline_type": "squiggle_underline",
@@ -441,7 +441,7 @@
           "type": "description",
           "name": "t:sections.all.content_setting.description.label",
           "settings": {
-            "description": "<p>Clean and supple. Skin felt freshly cleansed, soft, and comfortable after washing, without any dry or tight feeling.<br/></p>",
+            "description": "<p>{{ closest.product.metafields.custom.before_after_1st_content | metafield_tag }}</p>",
             "type_preset": "",
             "padding_top": 4,
             "padding_bottom": 20
@@ -453,7 +453,7 @@
           "name": "t:sections.all.content_setting.heading.label",
           "settings": {
             "use_richtext": false,
-            "heading": "94%",
+            "heading": "{{ closest.product.metafields.custom.before_after_2nd_title.value }}",
             "heading_richtext": "Talk about your brand",
             "drawn_underline": false,
             "drawn_underline_type": "squiggle_underline",
@@ -468,7 +468,7 @@
           "type": "description",
           "name": "t:sections.all.content_setting.description.label",
           "settings": {
-            "description": "<p>A fresh healthy glow. Skin appears fresher, smoother, and naturally brighter after a simple daily cleansing routine.</p>",
+            "description": "<p>{{ closest.product.metafields.custom.before_after_2nd_content | metafield_tag }}</p>",
             "type_preset": "",
             "padding_top": 4,
             "padding_bottom": 40
