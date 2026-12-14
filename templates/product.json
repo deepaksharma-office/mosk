@@ -265,7 +265,7 @@
           "type": "subheading",
           "name": "t:sections.all.content_setting.subheading.label",
           "settings": {
-            "subheading": "Long-lasting hydration",
+            "subheading": "{{ closest.product.metafields.custom.image_with_text_subtitle.value }}",
             "type_preset": "h7",
             "padding_top": 0,
             "padding_bottom": 8
@@ -276,7 +276,7 @@
           "type": "heading",
           "settings": {
             "use_richtext": false,
-            "heading": "Dual Retinol Complex",
+            "heading": "{{ closest.product.metafields.custom.image_with_text_title.value }}",
             "heading_richtext": "Talk about your brand",
             "drawn_underline": false,
             "drawn_underline_type": "squiggle_underline",
