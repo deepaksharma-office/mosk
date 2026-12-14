@@ -560,101 +560,6 @@
         "divider_bottom": "none"
       }
     },
-    "expandable_card_CTLmkQ": {
-      "type": "expandable-card",
-      "blocks": {
-        "layered_card_Q9wNGT": {
-          "type": "layered_card",
-          "settings": {
-            "subheading": "",
-            "heading": "Card heading",
-            "description": "<p>Add a short description for this card.</p>",
-            "page": ""
-          }
-        },
-        "layered_card_DTYxjV": {
-          "type": "layered_card",
-          "settings": {
-            "subheading": "",
-            "heading": "Card heading",
-            "description": "<p>Add a short description for this card.</p>",
-            "page": ""
-          }
-        },
-        "layered_card_YPtx9M": {
-          "type": "layered_card",
-          "settings": {
-            "subheading": "",
-            "heading": "Card heading",
-            "description": "<p>Add a short description for this card.</p>",
-            "page": ""
-          }
-        },
-        "layered_card_B9bdTT": {
-          "type": "layered_card",
-          "settings": {
-            "subheading": "Subheading",
-            "heading": "Heading",
-            "description": "<p>Add a short description for this card.</p>",
-            "page": ""
-          }
-        },
-        "layered_card_A3jUM9": {
-          "type": "layered_card",
-          "settings": {
-            "subheading": "Subheading",
-            "heading": "Heading",
-            "description": "<p>Add a short description for this card.</p>",
-            "page": ""
-          }
-        },
-        "layered_card_VXWQqe": {
-          "type": "layered_card",
-          "settings": {
-            "subheading": "Subheading",
-            "heading": "Heading",
-            "description": "<p>Add a short description for this card.</p>",
-            "page": ""
-          }
-        }
-      },
-      "block_order": [
-        "layered_card_Q9wNGT",
-        "layered_card_DTYxjV",
-        "layered_card_YPtx9M",
-        "layered_card_B9bdTT",
-        "layered_card_A3jUM9",
-        "layered_card_VXWQqe"
-      ],
-      "name": "t:sections.expandable_card.name",
-      "settings": {
-        "section_width": "fix_width",
-        "color_scheme": "",
-        "subheading": "Plant-Powered Care",
-        "heading": "<p>Botanical Ingredients</p>",
-        "drawn_underline": true,
-        "drawn_underline_type": "squiggle_underline",
-        "drawn_underline_color": "#FFB005",
-        "description": "",
-        "heading_size": "medium",
-        "header_alignment": "center",
-        "image_ratio": "portrait",
-        "interaction_behavior": "hover",
-        "items_per_row": 3,
-        "column_gap": "medium",
-        "show_navigation": true,
-        "show_pagination": false,
-        "slide_auto_change": false,
-        "change_slide_every": 5,
-        "reveal_slide": true,
-        "items_per_row_mobile": 1.2,
-        "padding_top": 80,
-        "padding_bottom": 80,
-        "show_divider": false,
-        "divider_top": "line",
-        "divider_bottom": "none"
-      }
-    },
     "expandable_card_B8nzxr": {
       "type": "expandable-card",
       "blocks": {
@@ -809,113 +714,25 @@
         "divider_bottom": "none"
       }
     },
-    "faqs_NUXwim": {
-      "type": "faqs",
+    "faq_new_WYBqVG": {
+      "type": "faq-new",
       "blocks": {
-        "item_faq_jbrcHM": {
-          "type": "_item-faq",
+        "faq_ig8QVB": {
+          "type": "faq",
+          "repeater": "{{ product.metafields.custom.faq.value }}",
           "settings": {
-            "question": "Frequently asked questions?",
-            "answer": "<p>Write the answer.</p>"
-          },
-          "blocks": {}
+            "question": "{{ block.repeater.title.value }}",
+            "answer": "{{ block.repeater.description | metafield_tag }}"
+          }
         }
       },
       "block_order": [
-        "item_faq_jbrcHM"
+        "faq_ig8QVB"
       ],
-      "name": "t:sections.faq.name",
+      "name": "Meta FAQs",
       "settings": {
         "section_width": "fix_width",
         "color_scheme": "",
-        "open_all_question": false,
-        "faq_style": "divider",
-        "show_image": false,
-        "image_desktop_position": "left",
-        "show_faqs_message": true,
-        "desktop_layout": "horizontal",
-        "width": 100,
-        "subheading": "Have a Question?",
-        "heading": "<p>Help Center!</p>",
-        "drawn_underline": true,
-        "drawn_underline_type": "squiggle_underline",
-        "drawn_underline_color": "#FFB005",
-        "description": "<p>Add a short description for this block.</p>",
-        "button_label": "Button label",
-        "button_link": "",
-        "text_alignment": "start",
-        "padding_top": 48,
-        "padding_bottom": 48,
-        "show_divider": false,
-        "divider_top": "line",
-        "divider_bottom": "none"
-      }
-    },
-    "faqs_zTt7cD": {
-      "type": "faqs",
-      "blocks": {
-        "item_faq_PtYGHB": {
-          "type": "_item-faq",
-          "name": "t:sections.faq.blocks.name",
-          "settings": {
-            "question": "Frequently asked questions?",
-            "answer": "<p>Write the answer.</p>"
-          },
-          "blocks": {}
-        },
-        "item_faq_zaAR4p": {
-          "type": "_item-faq",
-          "settings": {
-            "question": "Is the Youth Bloom Essence Serum suitable for sensitive skin?",
-            "answer": "<p>It is formulated for normal, dry and combination skin. Our formulas are thoughtfully developed with gentle, skin-friendly ingredients that are suitable for most skin types, including sensitive skin. If you have highly reactive skin or known allergies, we recommend performing a patch test before first use.</p>"
-          },
-          "blocks": {}
-        },
-        "item_faq_X4K6XP": {
-          "type": "_item-faq",
-          "settings": {
-            "question": "What skin concerns does this serum help address?",
-            "answer": "<p>Youth Bloom Essence Serum helps improve:</p><ul><li>Fine lines and wrinkles</li><li>Dryness and dehydration</li><li>Dullness</li><li>Uneven skin texture</li><li>Reduced elasticity</li><li>Loss of radiance</li></ul>"
-          },
-          "blocks": {}
-        },
-        "item_faq_tg7yCc": {
-          "type": "_item-faq",
-          "settings": {
-            "question": "What makes Youth Bloom Essence Serum different from other retinol serums?",
-            "answer": "<p>Youth Bloom Essence Serum features a unique dual-phase oil-and-honey formula that transforms into a lightweight, water-like texture upon application. It combines Dual Retinol Technology with botanical oils, ectoin, and ferment extracts for comprehensive anti-aging and hydration benefits.</p>"
-          },
-          "blocks": {}
-        },
-        "item_faq_KBj4ra": {
-          "type": "_item-faq",
-          "settings": {
-            "question": "Can I use it with vitamin C, AHAs or BHAs?",
-            "answer": "<p>Yes. Our products are designed to layer well together. That said, if you're using stronger actives like retinol or AHA/BHA, we recommend spacing out application times to avoid irritation.</p>"
-          },
-          "blocks": {}
-        },
-        "item_faq_PYdXYa": {
-          "type": "_item-faq",
-          "settings": {
-            "question": "Will this serum make my skin oily?",
-            "answer": "<p>No. While it contains nourishing botanical oils, the innovative oil-to-water transformation technology absorbs quickly and leaves a lightweight, comfortable finish rather than a greasy residue.<br/></p>"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "item_faq_PtYGHB",
-        "item_faq_zaAR4p",
-        "item_faq_X4K6XP",
-        "item_faq_tg7yCc",
-        "item_faq_KBj4ra",
-        "item_faq_PYdXYa"
-      ],
-      "custom_css": [],
-      "settings": {
-        "section_width": "fix_width",
-        "color_scheme": "default",
         "open_all_question": false,
         "faq_style": "background",
         "show_image": false,
@@ -927,13 +744,13 @@
         "heading": "<p>Frequently Asked Questions</p>",
         "drawn_underline": true,
         "drawn_underline_type": "squiggle_underline",
-        "drawn_underline_color": "#ffb005",
+        "drawn_underline_color": "#FFB005",
         "description": "<p>Find clear answers about ingredients, routines, and everything you need before choosing this serum.</p>",
         "button_label": "Ingredient Center",
         "button_link": "shopify://pages/ingredients",
         "text_alignment": "start",
-        "padding_top": 100,
-        "padding_bottom": 100,
+        "padding_top": 48,
+        "padding_bottom": 48,
         "show_divider": false,
         "divider_top": "line",
         "divider_bottom": "none"
@@ -1311,11 +1128,9 @@
     "image_with_text_g6GL7p",
     "before_after_result_N7zexq",
     "product_benefits_DjaerX",
-    "expandable_card_CTLmkQ",
     "expandable_card_B8nzxr",
     "product_testimonials_hGAALd",
-    "faqs_NUXwim",
-    "faqs_zTt7cD",
+    "faq_new_WYBqVG",
     "blog_posts_3HCWRt",
     "compare_products_Hdn6Hx",
     "scrolling_text_CAKxn7",
