@@ -399,7 +399,7 @@
           "type": "subheading",
           "name": "t:sections.all.content_setting.subheading.label",
           "settings": {
-            "subheading": "After 3 Weeks",
+            "subheading": "{{ closest.product.metafields.custom.before_after_main_subtitle.value }}",
             "type_preset": "h7",
             "padding_top": 0,
             "padding_bottom": 8
@@ -410,7 +410,7 @@
           "type": "heading",
           "settings": {
             "use_richtext": false,
-            "heading": "Visible Skin Results",
+            "heading": "{{ closest.product.metafields.custom.before_after_main_title.value }}",
             "heading_richtext": "Talk about your brand",
             "drawn_underline": false,
             "drawn_underline_type": "squiggle_underline",
@@ -500,8 +500,8 @@
         "section_width": "fix_width",
         "color_scheme": "",
         "desktop_image_width": 50,
-        "before_image": "shopify://shop_images/review_6-2.png",
-        "after_image": "shopify://shop_images/review_6-1.png",
+        "before_image": "{{ product.metafields.custom.before_after_section_before_image.value }}",
+        "after_image": "{{ product.metafields.custom.before_after_section_after_image.value }}",
         "show_after_before_text": true,
         "before_text": "Before",
         "after_text": "After 3 weeks",
