@@ -369,7 +369,7 @@
       "settings": {
         "section_width": "fix_width",
         "color_scheme": "",
-        "image": "shopify://shop_images/pink_boost_toner.png",
+        "image": "{{ product.metafields.custom.image_with_text_media.value }}",
         "image_ratio": "square",
         "desktop_image_width": 50,
         "image_desktop_position": "right",
